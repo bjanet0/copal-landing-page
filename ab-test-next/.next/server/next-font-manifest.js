@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST="{\"pages\":{},\"app\":{\"/Users/Brendan/Claude/Copal-22/Copal Landing Pages/ab-test-next/app/layout\":[\"static/media/7b89a4fd5e90ede0-s.p.woff2\",\"static/media/e4af272ccee01ff0-s.p.woff2\",\"static/media/4c9affa5bc8f420e-s.p.woff2\",\"static/media/eaead17c7dbfcd5d-s.p.woff2\"]},\"appUsingSizeAdjust\":true,\"pagesUsingSizeAdjust\":false}"

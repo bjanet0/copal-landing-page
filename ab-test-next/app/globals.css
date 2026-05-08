@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #141a2b;
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.section-shell {
+  @apply px-5 py-24 md:px-8 md:py-32;
+}
+
+.section-inner {
+  @apply mx-auto w-full max-w-site;
+}
+
+.headline-tight {
+  line-height: 1.05;
+}
+
+.gold-button {
+  @apply inline-flex items-center justify-center rounded-sm bg-gold px-6 py-3 text-sm font-medium text-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#ffd53a];
+}
+
+.soft-link {
+  @apply text-sm text-neutral-300 underline-offset-4 transition hover:text-white hover:underline;
+}
+
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+
+.v2-shell {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(circle at top, rgba(240, 194, 0, 0.16), transparent 28%),
+    radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.1), transparent 18%),
+    linear-gradient(180deg, #101625 0%, #141a2b 44%, #0a0e16 100%);
+}
+
+.v2-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 140px 140px;
+  mask-image: linear-gradient(180deg, black 35%, transparent 100%);
+}
+
+.v2-section {
+  @apply relative px-5 py-20 md:px-8 md:py-28;
+}
+
+.v2-container {
+  @apply mx-auto w-full max-w-[1240px];
+}
+
+.v2-kicker {
+  @apply text-[11px] uppercase tracking-[0.36em] text-gold/75;
+}
+
+.v2-panel {
+  @apply rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-sm;
+}
+
+.v2-headline {
+  font-family: var(--font-cormorant), serif;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.v2-copy {
+  font-family: var(--font-manrope), sans-serif;
+}

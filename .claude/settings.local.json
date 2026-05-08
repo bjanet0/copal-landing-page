@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls ~/Downloads/image*.png)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

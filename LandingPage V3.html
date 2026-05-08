@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copal 22 Reposado | Copal 22 V3 Dark</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik+Dirt&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <style>
+    /* ─────────────────────────────────────────────────
+       VIDEO HERO cinematic first impression
+    ───────────────────────────────────────────────── */
+    .cl-video-hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #090705 url("hero-video-poster.png") center center / cover no-repeat;
+      color: var(--cream);
+      isolation: isolate;
+    }
+
+    .cl-video-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: none;
+      pointer-events: none;
+    }
+
+    .cl-video-hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .cl-video-hero__inner {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      height: 100svh;
+      width: min(100%, 1280px);
+      margin: 0 auto;
+      padding: clamp(40px, 4vw, 56px) clamp(28px, 5vw, 72px) clamp(28px, 4vh, 44px);
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .cl-video-hero__copy {
+      width: min(540px, 90vw);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: clamp(24px, 6vh, 88px);
+    }
+
+    .cl-video-hero__headline {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 8vw, 112px);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      text-transform: uppercase;
+      max-width: 9ch;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+    }
+
+    .cl-video-hero__subhead {
+      font-family: var(--font-body);
+      font-size: clamp(19px, 2vw, 28px);
+      line-height: 1.25;
+      color: rgba(247,240,227,0.92);
+      max-width: 430px;
+      margin-top: clamp(18px, 2.6vh, 28px);
+    }
+
+    .cl-video-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      margin-top: clamp(26px, 4vh, 40px);
+    }
+
+    /* V3: dark transition gradient between video hero and stage */
+    .cl-video-strategy .cl-stage {
+      min-height: 640px;
+      position: relative;
+      z-index: 2;
+      background: #0D1120;
+      isolation: isolate;
+    }
+
+    .cl-video-strategy .cl-stage::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 88px;
+      transform: translateY(-100%);
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(13, 17, 32, 0) 0%,
+        rgba(13, 17, 32, 0.78) 72%,
+        #0D1120 100%
+      );
+    }
+
+    .cl-video-strategy .cl-stage__layer--hero {
+      display: none;
+    }
+
+    /* V3: wins layer dark */
+    .cl-video-strategy .cl-stage__layer--wins {
+      opacity: 1 !important;
+      background: #141A2B;
+      border-top: none;
+    }
+
+    @media (max-width: 760px) {
+      .cl-video-hero {
+        background-position: 62% center;
+      }
+
+      .cl-video-hero::before {
+        background: none;
+      }
+
+      .cl-video-hero__inner {
+        align-items: flex-start;
+        padding: 38px 24px 54px;
+      }
+
+      .cl-video-hero__headline {
+        font-size: clamp(48px, 15vw, 68px);
+      }
+
+      .cl-video-hero__copy {
+        width: min(360px, 100%);
+        margin-top: clamp(28px, 5vh, 54px);
+      }
+
+      .cl-video-hero__subhead {
+        font-size: clamp(20px, 4.8vw, 24px);
+        line-height: 1.18;
+        max-width: 290px;
+        margin-top: 10px;
+      }
+
+      .cl-video-hero__actions {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: clamp(110px, 16vh, 152px);
+        width: auto;
+        margin-top: 0;
+        justify-content: center;
+      }
+
+      .cl-video-hero__actions .cl-btn-primary {
+        width: min(100%, 320px);
+        text-align: center;
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       RESET & TOKENS
+    ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --parchment:   #F7F0E3;
+      --parchment-2: #EDE0C4;
+      --parchment-dk:#E6D9BC;
+      --navy:        #141A2B;
+      --deep-dark:   #0D1120;
+      --surface:     #1C2438;
+      --gold:        #F0C200;
+      --gold-hover:  #d4a900;
+      --cream:       #F7F0E3;
+      --font-display:'Playfair Display', serif;
+      --font-body:   'Cormorant Garamond', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* V3: full dark body */
+    body {
+      background: var(--deep-dark);
+      color: var(--cream);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Shared button — unchanged */
+    .cl-btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(14px, 1.3vw, 17px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 44px;
+      border: none;
+      border-radius: 48px;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-appearance: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .cl-btn-primary:hover  { background: var(--gold-hover); transform: translateY(-1px); }
+    .cl-btn-primary:active { transform: translateY(0); }
+
+    /* ─────────────────────────────────────────────────
+       STAGE sections 1 & 2 share ONE bottle
+    ───────────────────────────────────────────────── */
+    .cl-stage {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .cl-stage__layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* ── Hero layer: dark radial gradient ── */
+    .cl-stage__layer--hero {
+      z-index: 4;
+      opacity: 0;
+      background: radial-gradient(ellipse at 50% 38%,
+        #1C2438 0%,
+        #0D1120 100%);
+    }
+
+    .cl-hero__inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cl-hero__headline {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(60px, 9vh, 100px);
+      z-index: 1;
+      pointer-events: none;
+      padding-left: 2vw;
+      padding-right: 2vw;
+      line-height: 0.88;
+    }
+
+    /* V3: headline in cream instead of navy */
+    .cl-hero__headline span {
+      display: block;
+      font-family: 'Rubik Dirt', cursive;
+      font-size: clamp(56px, 10vw, 130px);
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-shadow:
+         2px  2px 0   rgba(0,0,0,0.30),
+        -1px -1px 0   rgba(0,0,0,0.20),
+         0    3px 12px rgba(0,0,0,0.45);
+    }
+
+    /* V3: flanking text in cream */
+    .cl-hero__flanking {
+      position: absolute;
+      bottom: clamp(100px, 14vh, 140px);
+      top: auto;
+      transform: none;
+      z-index: 5;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(15px, 1.4vw, 20px);
+      line-height: 1.45;
+      color: var(--cream);
+      text-align: center;
+      max-width: 180px;
+    }
+    .cl-hero__flanking--left  { left:  clamp(16px, 8vw, 120px); }
+    .cl-hero__flanking--right { right: clamp(16px, 8vw, 120px); }
+
+    .cl-hero__badges { display: none; }
+
+    .cl-hero__cta {
+      position: absolute;
+      bottom: clamp(24px, 4vh, 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    /* ── Bottles ── */
+    .cl-stage__bottle {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: clamp(200px, 26vw, 340px);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .cl-stage__bottle img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cl-stage__bottle--left {
+      left: calc(50% - clamp(230px, 28vw, 370px));
+      top: 38%;
+      transform: translate(-50%, -50%);
+    }
+    .cl-stage__bottle--right {
+      left: calc(50% + clamp(230px, 28vw, 370px));
+      top: 38%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── Wins layer: dark surface ── */
+    .cl-stage__layer--wins {
+      z-index: 5;
+      background: #141A2B;
+      border-top: 1px solid rgba(240,194,0,0.12);
+    }
+
+    /* ── Wins footer (outside stage, normal flow) ── */
+    .cl-wins-footer {
+      background: #141A2B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 2.5vh, 28px);
+      padding: clamp(24px, 4vh, 44px) 24px clamp(36px, 6vh, 60px);
+    }
+
+    .cl-wins__stats { padding: 0; }
+    .cl-wins__cta-row { margin-top: 0; }
+
+    /* V3: awards bar — match wins layer background */
+    .cl-awards-bar {
+      background: #141A2B;
+      border-bottom: 1px solid rgba(240,194,0,0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(16px, 2.5vh, 32px) 24px clamp(6px, 1vh, 14px);
+    }
+
+    .cl-wins__awards {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(24px, 5vw, 80px);
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .cl-wins__award-img {
+      height: clamp(110px, 13vw, 200px);
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ── Wins photo — fills entire wins layer, stats overlay at bottom ── */
+    .cl-wins__photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .cl-wins__photo-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%),
+        linear-gradient(to right,  transparent 0%, black 12%, black 88%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%),
+        linear-gradient(to right,  transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .cl-wins__stats {
+      display: flex;
+      justify-content: center;
+      gap: clamp(16px, 4vw, 56px);
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin-top: clamp(12px, 2vh, 20px);
+    }
+
+    .cl-wins__stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* V3: stat scores in cream */
+    .cl-wins__stat-score {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.6vw, 38px);
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    /* V3: stat labels in muted parchment */
+    .cl-wins__stat-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(10px, 0.9vw, 13px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(247,240,227,0.55);
+      line-height: 1.4;
+    }
+
+    .cl-wins__cta-row {
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .cl-stage__layer--wins {
+        justify-content: center;
+        gap: clamp(10px, 2vh, 18px);
+        padding: 0 0 clamp(20px, 4vh, 36px);
+      }
+
+      .cl-hero__headline {
+        padding-top: clamp(28px, 5vh, 52px);
+      }
+      .cl-hero__headline span { font-size: clamp(44px, 12vw, 80px); }
+      .cl-hero__cta { width: calc(100vw - 48px); text-align: center; }
+      .cl-wins__stats { gap: 12px; }
+      .cl-wins__bottle-space { height: clamp(160px, 30vw, 220px); }
+    }
+
+    @media (max-width: 640px) {
+
+      .cl-video-strategy .cl-stage {
+        height: 100svh;
+        max-height: 480px;
+        min-height: 440px;
+      }
+
+      .cl-stage__bottle {
+        width: min(62vw, 350px);
+        top: 38%;
+      }
+
+      .cl-stage__bottle--left {
+        display: none;
+      }
+
+      .cl-stage__bottle--right {
+        display: none;
+      }
+
+      .cl-awards-bar {
+        padding: clamp(10px, 1.5vh, 20px) 8px;
+      }
+
+      .cl-wins__awards {
+        gap: clamp(4px, 1vw, 10px);
+        width: 100%;
+      }
+
+      .cl-wins__award-img {
+        flex: 1;
+        min-width: 0;
+        height: auto;
+        width: 100%;
+        max-width: none;
+      }
+
+      .cl-wins__stat-label {
+        font-size: 10px;
+        line-height: 1.25;
+        letter-spacing: 0.03em;
+        padding: 0 6px;
+      }
+
+      .cl-wins__stats .cl-wins__stat-score {
+        font-size: clamp(22px, 6.5vw, 32px);
+      }
+
+      .cl-wins__stats .cl-wins__stat-label {
+        font-size: 11px;
+      }
+
+      .cl-wins__cta-row .cl-btn-primary {
+        width: calc(100vw - 96px);
+        max-width: 310px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cl-video-hero__inner {
+        padding: 28px 20px 48px;
+      }
+
+      .cl-video-hero__headline {
+        font-size: clamp(42px, 15vw, 60px);
+        max-width: 7ch;
+      }
+
+      .cl-video-hero__copy {
+        margin-top: clamp(18px, 3.5vh, 36px);
+      }
+
+      .cl-video-hero__subhead {
+        font-size: clamp(18px, 5.2vw, 21px);
+        line-height: 1.16;
+        max-width: 270px;
+        margin-top: 10px;
+      }
+
+      .cl-video-hero__actions {
+        left: 20px;
+        right: 20px;
+        bottom: clamp(120px, 18vh, 164px);
+      }
+
+      .cl-video-strategy .cl-stage {
+        min-height: 440px;
+      }
+
+      .cl-wins__award-img {
+        height: auto;
+      }
+
+      .cl-wins__stat-label {
+        font-size: 9px;
+        padding: 0 4px;
+      }
+
+
+      .cl-wins__stats .cl-wins__stat-label {
+        font-size: 10px;
+      }
+
+      .cl-wins__cta-row .cl-btn-primary {
+        width: calc(100vw - 72px);
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       SECTION 3 · CREDIBILITY MARQUEE BAR
+    ───────────────────────────────────────────────── */
+    .cl-marquee-bar {
+      background: var(--cream);
+      overflow: hidden;
+      padding: 18px 0;
+      position: relative;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+      );
+    }
+
+    .cl-marquee-bar__track-wrap {
+      display: flex;
+      width: max-content;
+    }
+
+    .cl-marquee-bar__track-wrap:hover .cl-marquee-bar__track {
+      animation-play-state: paused;
+    }
+
+    .cl-marquee-bar__track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      animation: cl-marquee-scroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    .cl-marquee-bar__track--clone {
+      animation: cl-marquee-scroll 28s linear infinite;
+    }
+
+    .cl-marquee-bar__item {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      padding: 0 clamp(28px, 4vw, 56px);
+    }
+
+    .cl-marquee-bar__sep {
+      font-size: 8px;
+      color: rgba(20, 26, 43, 0.35);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    @keyframes cl-marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cl-marquee-bar__track,
+      .cl-marquee-bar__track--clone {
+        animation: none;
+      }
+      .cl-marquee-bar__track--clone { display: none; }
+      .cl-marquee-bar__track-wrap   { justify-content: center; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       SCROLL REVEAL shared utility
+    ───────────────────────────────────────────────── */
+    .cl-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity  600ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cl-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cl-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       SECTION 4 · THE LIQUID — V3 dark
+    ───────────────────────────────────────────────── */
+    .cl-liquid {
+      background: #141A2B;
+      padding: clamp(64px, 10vh, 120px) 24px;
+      border-top: 1px solid rgba(240,194,0,0.12);
+    }
+
+    .cl-liquid__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      align-items: start;
+      gap: 0;
+    }
+
+    .cl-liquid__col {
+      padding: 0 clamp(24px, 4vw, 56px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cl-liquid__stat {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    /* V3: labels in cream */
+    .cl-liquid__label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(16px, 1.6vw, 20px);
+      color: var(--cream);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* V3: sub in muted parchment */
+    .cl-liquid__sub {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(13px, 1.1vw, 15px);
+      color: rgba(247,240,227,0.55);
+      text-align: center;
+      line-height: 1.5;
+      max-width: 200px;
+    }
+
+    /* V3: gold divider */
+    .cl-liquid__divider {
+      width: 1px;
+      background: rgba(240,194,0,0.20);
+      align-self: stretch;
+      min-height: 120px;
+    }
+
+    @media (max-width: 768px) {
+      .cl-liquid__inner {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .cl-liquid__divider {
+        width: 60px;
+        height: 1px;
+        min-height: unset;
+        margin: 32px auto;
+      }
+      .cl-liquid__col {
+        padding: 0 16px;
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       SECTION 5 · FLAVOR NOTES — V3 dark
+    ───────────────────────────────────────────────── */
+    .cl-flavor {
+      background: #141A2B;
+      padding: clamp(64px, 10vh, 100px) 24px;
+    }
+
+    /* V3: headline in cream */
+    .cl-flavor__headline {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 46px);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: clamp(40px, 6vh, 64px);
+    }
+
+    .cl-flavor__row {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .cl-flavor__note {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 0 clamp(16px, 3vw, 40px);
+      text-align: center;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      cursor: default;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cl-flavor__icon {
+      width: 160px;
+      height: 160px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 50%;
+      transition:
+        transform 0.3s ease,
+        filter 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .cl-flavor__icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* V3: descriptor in muted parchment */
+    .cl-flavor__descriptor {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.35;
+      color: rgba(247,240,227,0.75);
+      max-width: 15ch;
+      min-height: 2.7em;
+    }
+
+    .cl-flavor__note:hover,
+    .cl-flavor__note:active {
+      transform: translateY(-4px);
+    }
+
+    /* V3: enhanced gold glow on dark bg */
+    .cl-flavor__note:hover .cl-flavor__icon,
+    .cl-flavor__note:active .cl-flavor__icon {
+      transform: scale(1.05);
+      filter: brightness(1.05);
+      box-shadow: 0 0 36px rgba(240, 194, 0, 0.35);
+    }
+
+    /* V3: soft gold separator */
+    .cl-flavor__sep {
+      width: 1px;
+      height: 80px;
+      background: rgba(240,194,0,0.20);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .cl-flavor {
+        padding: 40px 20px;
+      }
+      .cl-flavor__headline {
+        margin-bottom: 28px;
+      }
+      .cl-flavor__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 8px;
+      }
+      .cl-flavor__note {
+        padding: 0 8px;
+      }
+      .cl-flavor__icon {
+        width: clamp(100px, 28vw, 140px);
+        height: clamp(100px, 28vw, 140px);
+      }
+      .cl-flavor__descriptor {
+        font-size: 15px;
+        min-height: auto;
+      }
+      .cl-flavor__sep {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cl-liquid        { padding: 40px 20px; }
+      .cl-liquid__divider { margin: 18px auto; }
+      .cl-story         { padding: 48px 20px; }
+      .cl-reviews       { padding: 40px 20px; }
+      .cl-final-cta     { padding: 52px 20px; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       SECTION 7 · THE STORY — V3 dark
+    ───────────────────────────────────────────────── */
+    .cl-story {
+      background: #141A2B;
+      padding: clamp(80px, 12vh, 140px) 24px;
+      border-top: 1px solid rgba(240,194,0,0.10);
+    }
+
+    .cl-story__inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* V3: headline in cream */
+    .cl-story__headline {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      color: var(--cream);
+      letter-spacing: 0.02em;
+      margin-bottom: clamp(32px, 4vh, 48px);
+    }
+
+    .cl-story__body {
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    /* V3: body copy in cream */
+    .cl-story__graf {
+      font-family: var(--font-body);
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.75;
+      color: var(--cream);
+      margin-bottom: 1.25em;
+    }
+
+    /* Drop cap stays gold */
+    .cl-story__graf--dropcap::first-letter {
+      font-family: var(--font-display);
+      font-size: 4em;
+      float: left;
+      line-height: 0.75;
+      margin-right: 0.08em;
+      margin-top: 0.06em;
+      color: var(--gold);
+    }
+
+    /* Gold link unchanged */
+    .cl-story__link {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(14px, 1.2vw, 16px);
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240,194,0,0.4);
+      padding-bottom: 2px;
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+
+    .cl-story__link:hover {
+      color: var(--gold-hover);
+      border-color: var(--gold-hover);
+    }
+
+    /* ─────────────────────────────────────────────────
+       SECTION 6 · SOCIAL PROOF — unchanged (already dark)
+    ───────────────────────────────────────────────── */
+    .cl-reviews {
+      position: relative;
+      padding: clamp(64px, 10vh, 100px) 24px;
+      overflow: hidden;
+    }
+
+    .cl-reviews__bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .cl-reviews__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 26, 43, 0.41);
+      z-index: 1;
+    }
+
+    .cl-reviews__inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cl-reviews__headline {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 40px);
+      color: var(--parchment);
+      text-align: center;
+      letter-spacing: 0.02em;
+      margin-bottom: clamp(36px, 5vh, 56px);
+    }
+
+    .cl-reviews__swiper {
+      width: 100%;
+      padding-bottom: 48px;
+    }
+
+    .cl-reviews__swiper .swiper-slide {
+      height: auto;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .cl-reviews__swiper .swiper-pagination-bullet {
+      background: var(--parchment);
+      opacity: 0.3;
+    }
+
+    .cl-reviews__swiper .swiper-pagination-bullet-active {
+      background: var(--gold);
+      opacity: 1;
+    }
+
+    .cl-review-card {
+      background: rgba(20, 26, 43, 0.60);
+      border: 1px solid rgba(247, 240, 227, 0.20);
+      padding: clamp(20px, 2.5vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 1px 3px rgba(0,0,0,0.30),
+        0 4px 20px rgba(0,0,0,0.25);
+      transition: box-shadow 250ms ease, transform 250ms ease;
+    }
+
+    .cl-review-card:hover {
+      background: rgba(20, 26, 43, 0.70);
+      box-shadow:
+        0 2px 8px rgba(0,0,0,0.35),
+        0 8px 28px rgba(0,0,0,0.28);
+      transform: translateY(-2px);
+    }
+
+    .cl-review-card__stars {
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    .cl-review-card__body {
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1.2vw, 16px);
+      line-height: 1.65;
+      color: var(--parchment);
+      flex: 1;
+    }
+
+    .cl-review-card__author {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: rgba(247, 240, 227, 0.60);
+      letter-spacing: 0.02em;
+    }
+
+    .cl-review-card__author em {
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────────────────────────
+       SECTION 8 · FINAL CTA — unchanged (already dark)
+    ───────────────────────────────────────────────── */
+    .cl-final-cta {
+      position: relative;
+      overflow: hidden;
+      background: #101625;
+      padding: clamp(80px, 12vh, 140px) 24px;
+      isolation: isolate;
+    }
+
+    .cl-final-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: none;
+      pointer-events: none;
+    }
+
+    .cl-final-cta__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .cl-final-cta__inner {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(20px, 3vh, 32px);
+    }
+
+    .cl-final-cta__line1,
+    .cl-final-cta__line2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.5vw, 60px);
+      color: var(--cream);
+      line-height: 1.0;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .cl-final-cta__line2 {
+      margin-top: -8px;
+    }
+
+    .cl-final-cta__logo {
+      margin: clamp(8px, 2vh, 16px) 0;
+      opacity: 0.9;
+    }
+
+    .cl-final-cta__form {
+      margin-top: 4px;
+    }
+
+    .cl-final-cta__form .cl-btn-primary {
+      font-size: clamp(15px, 1.5vw, 18px);
+      padding: 18px 56px;
+    }
+
+    .cl-final-cta__footnote {
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1vw, 14px);
+      color: rgba(247,240,227,0.5);
+      letter-spacing: 0.04em;
+      margin-top: -8px;
+    }
+
+    @media (max-width: 480px) {
+      .cl-final-cta__form .cl-btn-primary {
+        width: calc(100vw - 48px);
+        text-align: center;
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       SCENT NOTES horizontal row at top of S2
+    ───────────────────────────────────────────────── */
+    .cl-hero__scent-notes {
+      position: absolute;
+      top: clamp(18px, 3vh, 38px);
+      left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      gap: clamp(24px, 4.5vw, 64px);
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cl-hero__scent {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: none;
+    }
+
+    .cl-hero__scent--tl,
+    .cl-hero__scent--tr,
+    .cl-hero__scent--bl,
+    .cl-hero__scent--br { transform: none; }
+
+    .cl-hero__scent-icon {
+      width: clamp(44px, 5vw, 72px);
+      height: auto;
+      display: block;
+    }
+
+    .cl-hero__scent-name {
+      font-family: var(--font-display);
+      font-size: clamp(11px, 1vw, 14px);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .cl-hero__scent-notes {
+        top: clamp(14px, 2.5vh, 28px);
+        gap: clamp(12px, 4vw, 22px);
+      }
+      .cl-hero__scent-icon {
+        width: clamp(32px, 8.5vw, 46px);
+      }
+      .cl-hero__scent-name {
+        font-size: clamp(9px, 2.4vw, 11px);
+        letter-spacing: 0.14em;
+      }
+    }
+
+  </style>
+</head>
+
+<body class="cl-video-strategy">
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 1 · CINEMATIC VIDEO HERO
+═══════════════════════════════════════════════════ -->
+<section class="cl-video-hero" id="cl-video-hero" aria-label="Copal 22 Reposado">
+  <video
+    class="cl-video-hero__media"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="hero-video-poster.png"
+    aria-hidden="true"
+  >
+    <source src="copal-hero-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="copal-hero-loop.mp4" type="video/mp4">
+  </video>
+
+  <div class="cl-video-hero__inner">
+    <div class="cl-video-hero__copy">
+      <h1 class="cl-video-hero__headline">Tequila Made to Sip</h1>
+      <p class="cl-video-hero__subhead">
+        A smooth, additive-free reposado aged in American whiskey barrels.
+      </p>
+      <div class="cl-video-hero__actions">
+        <a href="#cl-stage" class="cl-btn-primary">Shop Now $70</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SVG symbol library laurel branches reused across awards -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="cl-laurel-left" viewBox="0 0 40 90">
+      <path d="M26,84 C22,66 18,50 20,28 C21,16 26,6 30,4" stroke="#C9A227" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="17" cy="76" rx="7" ry="3.2" transform="rotate(-38,17,76)" fill="#C9A227"/>
+      <ellipse cx="13" cy="65" rx="7.5" ry="3.2" transform="rotate(-48,13,65)" fill="#C9A227"/>
+      <ellipse cx="10" cy="54" rx="7.5" ry="3" transform="rotate(-55,10,54)" fill="#C9A227"/>
+      <ellipse cx="8"  cy="43" rx="7"   ry="2.8" transform="rotate(-60,8,43)"  fill="#C9A227"/>
+      <ellipse cx="9"  cy="32" rx="6.5" ry="2.6" transform="rotate(-65,9,32)"  fill="#C9A227"/>
+      <ellipse cx="12" cy="22" rx="6"   ry="2.4" transform="rotate(-68,12,22)" fill="#C9A227"/>
+      <ellipse cx="17" cy="13" rx="5.5" ry="2.2" transform="rotate(-70,17,13)" fill="#C9A227"/>
+      <ellipse cx="23" cy="7"  rx="4.5" ry="2"   transform="rotate(-72,23,7)"  fill="#C9A227"/>
+    </symbol>
+    <symbol id="cl-laurel-right" viewBox="0 0 40 90">
+      <path d="M14,84 C18,66 22,50 20,28 C19,16 14,6 10,4" stroke="#C9A227" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="23" cy="76" rx="7"   ry="3.2" transform="rotate(38,23,76)"  fill="#C9A227"/>
+      <ellipse cx="27" cy="65" rx="7.5" ry="3.2" transform="rotate(48,27,65)"  fill="#C9A227"/>
+      <ellipse cx="30" cy="54" rx="7.5" ry="3"   transform="rotate(55,30,54)"  fill="#C9A227"/>
+      <ellipse cx="32" cy="43" rx="7"   ry="2.8" transform="rotate(60,32,43)"  fill="#C9A227"/>
+      <ellipse cx="31" cy="32" rx="6.5" ry="2.6" transform="rotate(65,31,32)"  fill="#C9A227"/>
+      <ellipse cx="28" cy="22" rx="6"   ry="2.4" transform="rotate(68,28,22)"  fill="#C9A227"/>
+      <ellipse cx="23" cy="13" rx="5.5" ry="2.2" transform="rotate(70,23,13)"  fill="#C9A227"/>
+      <ellipse cx="17" cy="7"  rx="4.5" ry="2"   transform="rotate(72,17,7)"   fill="#C9A227"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════════════════════════════════════════════
+     STAGE sections 1 & 2 share ONE bottle
+═══════════════════════════════════════════════════ -->
+<div class="cl-awards-bar">
+  <div class="cl-wins__awards" id="cl-wins-awards">
+    <img src="Copal Awards New/1.svg" alt="97 Points Gold Sunset International Spirits Competition" class="cl-wins__award-img">
+    <img src="Copal Awards New/2.svg" alt="Best In Class Award" class="cl-wins__award-img">
+    <img src="Copal Awards New/3.svg" alt="95 Points Gold Tequila &amp; Spirits Magazine" class="cl-wins__award-img">
+  </div>
+</div>
+
+<div class="cl-stage" id="cl-stage">
+
+  <!-- HERO LAYER fades out on scroll -->
+  <div class="cl-stage__layer cl-stage__layer--hero" id="cl-hero">
+    <div class="cl-hero__inner">
+
+      <div class="cl-hero__headline" id="cl-headline">
+        <span>TEQUILA</span>
+        <span>MADE TO SIP</span>
+      </div>
+
+      <p class="cl-hero__flanking cl-hero__flanking--left" id="cl-flanking-left">
+        100%<br>Blue Agave<br>Tequila
+      </p>
+      <p class="cl-hero__flanking cl-hero__flanking--right" id="cl-flanking-right">
+        Aged in<br>American<br>Whisky Barrels
+      </p>
+
+      <div class="cl-hero__badges" id="cl-badges">
+        <svg width="82" height="82" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tequila & Spirits Magazine 2025 Gold Award">
+          <circle cx="41" cy="41" r="39" stroke="#F0C200" stroke-width="1.5" fill="rgba(20,26,43,0.85)"/>
+          <circle cx="41" cy="41" r="33" stroke="#F0C200" stroke-width="0.5" fill="none" opacity="0.4"/>
+          <text x="41" y="33" text-anchor="middle" font-family="Anton,sans-serif" font-size="9" fill="#F0C200" letter-spacing="1">TEQUILA &amp;</text>
+          <text x="41" y="44" text-anchor="middle" font-family="Anton,sans-serif" font-size="9" fill="#F0C200" letter-spacing="1">SPIRITS</text>
+          <text x="41" y="54" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="#F0C200" letter-spacing="1">GOLD</text>
+          <text x="41" y="64" text-anchor="middle" font-family="Anton,sans-serif" font-size="8" fill="rgba(247,240,227,0.6)" letter-spacing="1">2025</text>
+        </svg>
+        <svg width="82" height="82" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sunset International Spirits Competition Award">
+          <circle cx="41" cy="41" r="39" stroke="#F0C200" stroke-width="1.5" fill="rgba(20,26,43,0.85)"/>
+          <circle cx="41" cy="41" r="33" stroke="#F0C200" stroke-width="0.5" fill="none" opacity="0.4"/>
+          <text x="41" y="33" text-anchor="middle" font-family="Anton,sans-serif" font-size="8" fill="#F0C200" letter-spacing="0.5">SUNSET</text>
+          <text x="41" y="44" text-anchor="middle" font-family="Anton,sans-serif" font-size="7" fill="#F0C200" letter-spacing="0.5">INTL SPIRITS</text>
+          <text x="41" y="54" text-anchor="middle" font-family="Anton,sans-serif" font-size="10" fill="#F0C200" letter-spacing="1">97 PTS</text>
+          <text x="41" y="64" text-anchor="middle" font-family="Anton,sans-serif" font-size="8" fill="rgba(247,240,227,0.6)" letter-spacing="1">2025</text>
+        </svg>
+      </div>
+
+      <div class="cl-hero__cta" id="cl-hero-cta">
+        <a href="#" class="cl-btn-primary">Shop Now $70</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WINS LAYER — photo only, no stats/CTA -->
+  <div class="cl-stage__layer cl-stage__layer--wins" id="cl-wins">
+    <div class="cl-wins__photo">
+      <picture>
+        <source media="(max-width: 640px)" srcset="bottle-single-mobile.png">
+        <img
+          src="bottles-4-desktop.png"
+          alt="Copal 22 Reposado Tequila"
+          class="cl-wins__photo-img"
+          id="cl-wins-photo"
+          fetchpriority="high"
+        >
+      </picture>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     WINS FOOTER — stats + CTA below the bottle image
+═══════════════════════════════════════════════════ -->
+<div class="cl-wins-footer">
+  <div class="cl-wins__stats">
+    <div class="cl-wins__stat">
+      <span class="cl-wins__stat-score">10,000+</span>
+      <span class="cl-wins__stat-label">Bottles Sold</span>
+    </div>
+    <div class="cl-wins__stat">
+      <span class="cl-wins__stat-score">270+</span>
+      <span class="cl-wins__stat-label">Five-Star Reviews</span>
+    </div>
+  </div>
+  <div class="cl-wins__cta-row">
+    <form method="post" action="#" id="cl-wins-atc-form">
+      <input type="hidden" name="id" value="123456">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="cl-btn-primary" id="cl-wins-atc-btn">
+        Shop Now - $70
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 3 · CREDIBILITY MARQUEE BAR
+═══════════════════════════════════════════════════ -->
+<div class="cl-marquee-bar" aria-label="As seen on">
+  <div class="cl-marquee-bar__track-wrap">
+    <div class="cl-marquee-bar__track" aria-hidden="true">
+      <span class="cl-marquee-bar__item">The Rubin Report</span>
+      <span class="cl-marquee-bar__sep">◆</span>
+      <span class="cl-marquee-bar__item">Bill Maher Club Random</span>
+      <span class="cl-marquee-bar__sep">◆</span>
+      <span class="cl-marquee-bar__item">The Agave Roadshow Podcast</span>
+      <span class="cl-marquee-bar__sep">◆</span>
+    </div>
+    <div class="cl-marquee-bar__track cl-marquee-bar__track--clone" aria-hidden="true">
+      <span class="cl-marquee-bar__item">The Rubin Report</span>
+      <span class="cl-marquee-bar__sep">◆</span>
+      <span class="cl-marquee-bar__item">Bill Maher Club Random</span>
+      <span class="cl-marquee-bar__sep">◆</span>
+      <span class="cl-marquee-bar__item">The Agave Roadshow Podcast</span>
+      <span class="cl-marquee-bar__sep">◆</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 4 · THE LIQUID
+═══════════════════════════════════════════════════ -->
+<section class="cl-liquid" id="cl-liquid">
+  <div class="cl-liquid__inner">
+
+    <div class="cl-liquid__col cl-reveal" data-delay="0">
+      <span class="cl-liquid__stat">7kg</span>
+      <span class="cl-liquid__label">of Agave Per Liter</span>
+      <span class="cl-liquid__sub">Nearly 3× the industry standard</span>
+    </div>
+
+    <div class="cl-liquid__divider" aria-hidden="true"></div>
+
+    <div class="cl-liquid__col cl-reveal" data-delay="120">
+      <span class="cl-liquid__stat">Zero</span>
+      <span class="cl-liquid__label">Additives</span>
+      <span class="cl-liquid__sub">No sweeteners. No caramel color.<br>No flavor enhancers.</span>
+    </div>
+
+    <div class="cl-liquid__divider" aria-hidden="true"></div>
+
+    <div class="cl-liquid__col cl-reveal" data-delay="240">
+      <span class="cl-liquid__stat">3 mo.</span>
+      <span class="cl-liquid__label">Barrel Aged</span>
+      <span class="cl-liquid__sub">American whiskey oak barrels</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 5 · FLAVOR NOTES
+═══════════════════════════════════════════════════ -->
+<section class="cl-flavor" id="cl-flavor">
+  <h1 class="cl-flavor__headline cl-reveal" data-delay="0">Tasting Notes</h1>
+
+  <div class="cl-flavor__row">
+
+    <div class="cl-flavor__note cl-reveal" data-delay="0">
+      <div class="cl-flavor__icon" aria-hidden="true">
+        <img src="Copal Tasting Icons/Oak.png" width="92" height="92" alt="Oak">
+      </div>
+      <p class="cl-flavor__descriptor">Warm structured finish</p>
+    </div>
+
+    <div class="cl-flavor__sep" aria-hidden="true"></div>
+
+    <div class="cl-flavor__note cl-reveal" data-delay="80">
+      <div class="cl-flavor__icon" aria-hidden="true">
+        <img src="Copal Tasting Icons/Vanilla.png" width="92" height="92" alt="Vanilla">
+      </div>
+      <p class="cl-flavor__descriptor">Soft balanced sweetness</p>
+    </div>
+
+    <div class="cl-flavor__sep" aria-hidden="true"></div>
+
+    <div class="cl-flavor__note cl-reveal" data-delay="160">
+      <div class="cl-flavor__icon" aria-hidden="true">
+        <img src="Copal Tasting Icons/Orange.png" width="92" height="92" alt="Orange">
+      </div>
+      <p class="cl-flavor__descriptor">Bright citrus lift</p>
+    </div>
+
+    <div class="cl-flavor__sep" aria-hidden="true"></div>
+
+    <div class="cl-flavor__note cl-reveal" data-delay="240">
+      <div class="cl-flavor__icon" aria-hidden="true">
+        <img src="Copal Tasting Icons/Hibiscus.png" width="92" height="92" alt="Hibiscus">
+      </div>
+      <p class="cl-flavor__descriptor">Light floral edge</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 6 · SOCIAL PROOF
+═══════════════════════════════════════════════════ -->
+<section class="cl-reviews" id="cl-reviews">
+  <video class="cl-reviews__bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="Video Abstract Swirl.mp4" type="video/mp4">
+  </video>
+  <div class="cl-reviews__overlay"></div>
+  <div class="cl-reviews__inner">
+
+    <h2 class="cl-reviews__headline cl-reveal" data-delay="0">270+ Five&#8209;Star Reviews</h2>
+
+    <div class="swiper cl-reviews__swiper">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"Best tequila I've tried. It's a tequila for bourbon drinkers, which I am. Love it."</p>
+            <span class="cl-review-card__author">Lisa S., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"I have always been a scotch drinker, but this is the first tequila I've had that drinks like a scotch on the rocks. Even better with a twist of lime. Absolutely delicious!"</p>
+            <span class="cl-review-card__author">Jeffrey D., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"I have never enjoyed sipping a tequila before. It's a shame to use this in a margarita. I will only sip yours."</p>
+            <span class="cl-review-card__author">Mark L., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"We compared Don Julio Añejo to Copal 22 in a blind taste test neat. All three of us found Copal smoother and better tasting."</p>
+            <span class="cl-review-card__author">Michael M., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"I was drinking Clase Azul, then tried Copal. Better tasting, cleaner flavor and no additives. I've tried at least 30 different tequilas. By far, Copal is our favorite."</p>
+            <span class="cl-review-card__author">Adela C., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"I've tried sipping other reposados, but most needed lime or were too strong. Not Copal it's perfect as is. My husband is a Scotch guy and he was really impressed."</p>
+            <span class="cl-review-card__author">Susan M., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"What a delicious reposado. Even my whiskey-drinking friends appreciated a glass and they're planning to order their own."</p>
+            <span class="cl-review-card__author">Brandon T., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="cl-review-card">
+            <div class="cl-review-card__stars" aria-label="5 stars">★★★★★</div>
+            <p class="cl-review-card__body">"I purchased nine bottles as Christmas gifts. Every single person said it was the most amazing, smoothest, 100% non-stinging tequila they had ever tried."</p>
+            <span class="cl-review-card__author">Thomas D., <em>Verified Buyer</em></span>
+          </div>
+        </div>
+
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 7 · THE STORY
+═══════════════════════════════════════════════════ -->
+<section class="cl-story" id="cl-story">
+  <div class="cl-story__inner cl-reveal" data-delay="0">
+
+    <h2 class="cl-story__headline">Born From Ritual</h2>
+
+    <div class="cl-story__body">
+      <p class="cl-story__graf cl-story__graf--dropcap">
+        I spent twelve years disappearing to Mexico every summer. No phone. No news. No noise. Just the Baja coast, open air, and the ancient scent of copal rising through it.
+      </p>
+      <p class="cl-story__graf">
+        That ritual became this tequila. Made to slow things down. Crafted for the moments that matter.
+      </p>
+    </div>
+
+    <a href="#" class="cl-story__link">Learn Our Story &rarr;</a>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 8 · FINAL CTA
+═══════════════════════════════════════════════════ -->
+<section class="cl-final-cta" id="cl-final-cta">
+  <video
+    class="cl-final-cta__media"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+  >
+    <source src="final-cta-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="final-cta-mobile.mp4" type="video/mp4">
+  </video>
+
+  <div class="cl-final-cta__inner cl-reveal" data-delay="0">
+
+    <p class="cl-final-cta__line1">We Don't Sell Fancy Bottles.</p>
+    <p class="cl-final-cta__line2">We Make Great Tequila.</p>
+
+    <form method="post" action="#" id="cl-final-atc-form" class="cl-final-cta__form">
+      <input type="hidden" name="id" value="123456">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="cl-btn-primary" id="cl-final-atc-btn">
+        Shop Now $70
+      </button>
+    </form>
+
+    <p class="cl-final-cta__footnote">
+      Free shipping on orders over $200&nbsp;&nbsp;·&nbsp;&nbsp;Ships within 24–48 hours
+    </p>
+
+  </div>
+</section>
+
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── IntersectionObserver for .cl-reveal elements ─── */
+  var reveals = document.querySelectorAll('.cl-reveal');
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el    = entry.target;
+          var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+          setTimeout(function () {
+            el.classList.add('is-visible');
+          }, delay);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(function (el) { observer.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ── Preview: stub out ATC buttons ──────────────── */
+  ['cl-wins-atc-form', 'cl-final-atc-form'].forEach(function (id) {
+    var form = document.getElementById(id);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        var originalText = btn.textContent.trim();
+        btn.textContent = 'Added! ✓';
+        setTimeout(function () { btn.textContent = originalText; }, 2000);
+      }
+    });
+  });
+
+  if (document.body.classList.contains('cl-video-strategy')) return;
+
+  /* ── GSAP Stage: S1 wins → S2 hero ───────────────────────────────
+     Opens on the Wins layer (awards + 3 bottles + stats).
+     Scroll drives the transition:
+       0   → 35%  flanking bottles slide out to sides + fade
+       0   → 40%  wins text (awards, stats, CTA) fades up and out
+       40% → 55%  wins background dissolves
+       50% → 100% hero background fades in
+       60% → 100% hero content fades in (headline, flanking, scent labels, badges, CTA)
+       0   → 100% center bottle drops (y +60) NO opacity change ever
+  ──────────────────────────────────────────────────────────────── */
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  var stage        = document.getElementById('cl-stage');
+  var winsPhoto    = document.getElementById('cl-wins-photo');
+  var heroLayer    = document.getElementById('cl-hero');
+  var winsLayer    = document.getElementById('cl-wins');
+  var headline     = document.getElementById('cl-headline');
+  var flankLeft    = document.getElementById('cl-flanking-left');
+  var flankRight   = document.getElementById('cl-flanking-right');
+  var badges       = document.getElementById('cl-badges');
+  var heroCta      = document.getElementById('cl-hero-cta');
+  var winsAwards   = document.getElementById('cl-wins-awards') || (winsLayer ? winsLayer.querySelector('.cl-wins__awards') : null);
+
+  if (!stage) return;
+
+  var tl = gsap.timeline({
+    scrollTrigger: {
+      trigger:       stage,
+      start:         'top top',
+      end:           '+=700',
+      pin:           true,
+      pinSpacing:    true,
+      scrub:         0.6,
+      anticipatePin: 1
+    }
+  });
+
+  if (winsPhoto)  tl.to(winsPhoto,  { opacity: 0, y: -16, duration: 0.35, ease: 'power1.in' }, 0);
+  if (winsAwards) tl.to(winsAwards, { opacity: 0, y: -20, duration: 0.4,  ease: 'power1.in' }, 0);
+
+  tl.to(winsLayer, { opacity: 0, duration: 0.15 }, 0.40);
+  tl.to(heroLayer, { opacity: 1, duration: 0.5 }, 0.50);
+
+  var heroEls = [headline, flankLeft, flankRight, badges, heroCta].filter(Boolean);
+  tl.fromTo(
+    heroEls,
+    { opacity: 0, y: 18 },
+    { opacity: 1, y: 0, duration: 0.4, stagger: 0.04, ease: 'power2.out' },
+    0.60
+  );
+
+
+})();
+</script>
+
+<script>
+  new Swiper('.cl-reviews__swiper', {
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+    speed: 600,
+    slidesPerView: 1,
+    spaceBetween: 20,
+    pagination: {
+      el: '.cl-reviews__swiper .swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 },
+    },
+    a11y: {
+      prevSlideMessage: 'Previous review',
+      nextSlideMessage: 'Next review',
+    },
+  });
+</script>
+
+</body>
+</html>

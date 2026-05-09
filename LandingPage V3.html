@@ -1223,18 +1223,27 @@
 ═══════════════════════════════════════════════════ -->
 <section class="cl-video-hero" id="cl-video-hero" aria-label="Copal 22 Reposado">
   <video
+    id="cl-hero-video"
     class="cl-video-hero__media"
     autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="auto"
     poster="hero-video-poster.png"
     aria-hidden="true"
   >
-    <source src="copal-hero-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
-    <source src="copal-hero-loop.mp4" type="video/mp4">
+    <source id="cl-hero-source" src="copal-hero-loop.mp4" type="video/mp4">
   </video>
+  <script>
+    (function () {
+      var s = document.getElementById('cl-hero-source');
+      if (s && window.matchMedia('(max-width: 760px)').matches) {
+        s.src = 'copal-hero-mobile.mp4';
+        document.getElementById('cl-hero-video').load();
+      }
+    })();
+  </script>
 
   <div class="cl-video-hero__inner">
     <div class="cl-video-hero__copy">

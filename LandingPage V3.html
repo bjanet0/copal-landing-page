@@ -1232,16 +1232,14 @@
     preload="auto"
     poster="hero-video-poster.png"
     aria-hidden="true"
-  >
-    <source id="cl-hero-source" src="copal-hero-loop.mp4" type="video/mp4">
-  </video>
+  ></video>
   <script>
     (function () {
-      var s = document.getElementById('cl-hero-source');
-      if (s && window.matchMedia('(max-width: 760px)').matches) {
-        s.src = 'copal-hero-mobile.mp4';
-        document.getElementById('cl-hero-video').load();
-      }
+      var vid = document.getElementById('cl-hero-video');
+      if (!vid) return;
+      vid.src = window.matchMedia('(max-width: 760px)').matches
+        ? 'copal-hero-mobile.mp4'
+        : 'copal-hero-loop.mp4';
     })();
   </script>
 
